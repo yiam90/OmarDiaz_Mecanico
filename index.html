@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="robots" content="noindex"><!-- demo: quitar esta línea cuando el cliente quiera aparecer en Google -->
+<title>Omar Díaz · Tarjeta digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141414; --panel:#1d1d1d; --panel-hover:#262626; --line:rgba(255,255,255,.09);
+    --text:#ffffff; --muted:#a9a9a9; --gray:#cfcfcf; --red:#d90b13; --red-dark:#7a0a10;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    min-height:100vh; color:var(--text); background:var(--bg);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    display:flex; justify-content:center; overflow-x:hidden;
+  }
+  .gears{position:fixed; right:0; bottom:0; width:min(100vw,520px); height:auto; pointer-events:none; opacity:.5}
+  .gears-top{position:fixed; right:0; top:0; width:min(46vw,200px); height:auto; pointer-events:none; opacity:.4}
+  .wrap{position:relative; width:100%; max-width:430px; padding:48px 22px 36px}
+  .head{text-align:center}
+  .avatar{
+    width:116px; height:116px; margin:0 auto 22px; border-radius:50%;
+    border:2px solid var(--red); background:var(--bg); overflow:hidden;
+    display:grid; place-items:center;
+  }
+  .avatar img{width:100%; height:100%; object-fit:cover; display:block}
+  .avatar div{font-family:Syne,Inter,sans-serif; font-weight:800; font-size:40px; letter-spacing:.02em; color:var(--gray)}
+  h1{margin:0; font-family:Syne,Inter,sans-serif; font-weight:800; font-size:36px; letter-spacing:-.01em; line-height:1.1}
+  .rule{width:34px; height:3px; background:var(--red); margin:16px auto 14px; border-radius:2px}
+  .role{margin:0; font-size:13px; letter-spacing:.24em; text-transform:uppercase; color:var(--gray); font-weight:600}
+  .desc{margin:18px auto 0; max-width:340px; color:var(--muted); font-size:15px; line-height:1.6}
+  .actions{display:grid; gap:12px; margin-top:34px}
+  .btn{
+    display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:16px;
+    background:var(--panel); border:1px solid var(--line); color:var(--text); text-decoration:none;
+    font-weight:600; font-size:15px; transition:background .15s, transform .15s;
+  }
+  .btn:active{transform:scale(.98); background:var(--panel-hover)}
+  .btn:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+  .btn svg{width:22px; height:22px; flex:none; stroke:var(--red); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  .btn span{flex:1}
+  .btn .chev{width:16px; height:16px; opacity:.45; stroke:currentColor}
+  .btn.primary{background:var(--gray); color:#141414; border-color:transparent; font-weight:700}
+  .btn.primary svg{stroke:#141414}
+  .foot{margin-top:34px; text-align:center; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#8a8a8a}
+  @media (hover:hover){.btn:hover{background:var(--panel-hover)}.btn.primary:hover{background:#e3e3e3}}
+</style>
+</head>
+<body>
+
+<svg class="gears-top" viewBox="0 0 200 200" aria-hidden="true"><path fill="#d90b13" fill-rule="evenodd" transform="translate(150 50)" d="M37.5 -5.9 L45.8 -4.1 L45.8 4.1 L37.5 5.9 L35.5 13.6 L41.7 19.4 L37.6 26.5 L29.5 23.9 L23.9 29.5 L26.5 37.6 L19.4 41.7 L13.6 35.5 L5.9 37.5 L4.1 45.8 L-4.1 45.8 L-5.9 37.5 L-13.6 35.5 L-19.4 41.7 L-26.5 37.6 L-23.9 29.5 L-29.5 23.9 L-37.6 26.5 L-41.7 19.4 L-35.5 13.6 L-37.5 5.9 L-45.8 4.1 L-45.8 -4.1 L-37.5 -5.9 L-35.5 -13.6 L-41.7 -19.4 L-37.6 -26.5 L-29.5 -23.9 L-23.9 -29.5 L-26.5 -37.6 L-19.4 -41.7 L-13.6 -35.5 L-5.9 -37.5 L-4.1 -45.8 L4.1 -45.8 L5.9 -37.5 L13.6 -35.5 L19.4 -41.7 L26.5 -37.6 L23.9 -29.5 L29.5 -23.9 L37.6 -26.5 L41.7 -19.4 L35.5 -13.6ZM18.0 0.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM6.0 20.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-18.0 20.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-30.0 0.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-18.0 -20.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM6.0 -20.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-9.0 0.0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/></svg>
+<svg class="gears" viewBox="0 0 520 520" aria-hidden="true">
+  <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d90b13"/><stop offset="1" stop-color="#7a0a10"/></linearGradient></defs>
+  <g fill="none" stroke="#d90b13" stroke-opacity=".5" stroke-width="1.5"><circle cx="410" cy="440" r="130"/><circle cx="410" cy="440" r="70"/></g>
+  <path fill="url(#gr)" fill-rule="evenodd" transform="translate(410 440) scale(1.15)" d="M85.6 -8.1 L99.9 -5.3 L99.9 5.3 L85.6 8.1 L83.9 18.8 L96.6 25.8 L93.3 35.9 L78.9 34.2 L74.0 43.8 L83.9 54.4 L77.6 63.0 L64.5 56.9 L56.9 64.5 L63.0 77.6 L54.4 83.9 L43.8 74.0 L34.2 78.9 L35.9 93.3 L25.8 96.6 L18.8 83.9 L8.1 85.6 L5.3 99.9 L-5.3 99.9 L-8.1 85.6 L-18.8 83.9 L-25.8 96.6 L-35.9 93.3 L-34.2 78.9 L-43.8 74.0 L-54.4 83.9 L-63.0 77.6 L-56.9 64.5 L-64.5 56.9 L-77.6 63.0 L-83.9 54.4 L-74.0 43.8 L-78.9 34.2 L-93.3 35.9 L-96.6 25.8 L-83.9 18.8 L-85.6 8.1 L-99.9 5.3 L-99.9 -5.3 L-85.6 -8.1 L-83.9 -18.8 L-96.6 -25.8 L-93.3 -35.9 L-78.9 -34.2 L-74.0 -43.8 L-83.9 -54.4 L-77.6 -63.0 L-64.5 -56.9 L-56.9 -64.5 L-63.0 -77.6 L-54.4 -83.9 L-43.8 -74.0 L-34.2 -78.9 L-35.9 -93.3 L-25.8 -96.6 L-18.8 -83.9 L-8.1 -85.6 L-5.3 -99.9 L5.3 -99.9 L8.1 -85.6 L18.8 -83.9 L25.8 -96.6 L35.9 -93.3 L34.2 -78.9 L43.8 -74.0 L54.4 -83.9 L63.0 -77.6 L56.9 -64.5 L64.5 -56.9 L77.6 -63.0 L83.9 -54.4 L74.0 -43.8 L78.9 -34.2 L93.3 -35.9 L96.6 -25.8 L83.9 -18.8ZM41.0 0.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM24.6 39.6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-15.0 56.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-54.6 39.6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-71.0 0.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-54.6 -39.6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-15.0 -56.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM24.6 -39.6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-20.0 0.0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z"/>
+  <path fill="#7a0a10" fill-rule="evenodd" transform="translate(255 505)" d="M37.5 -5.9 L45.8 -4.1 L45.8 4.1 L37.5 5.9 L35.5 13.6 L41.7 19.4 L37.6 26.5 L29.5 23.9 L23.9 29.5 L26.5 37.6 L19.4 41.7 L13.6 35.5 L5.9 37.5 L4.1 45.8 L-4.1 45.8 L-5.9 37.5 L-13.6 35.5 L-19.4 41.7 L-26.5 37.6 L-23.9 29.5 L-29.5 23.9 L-37.6 26.5 L-41.7 19.4 L-35.5 13.6 L-37.5 5.9 L-45.8 4.1 L-45.8 -4.1 L-37.5 -5.9 L-35.5 -13.6 L-41.7 -19.4 L-37.6 -26.5 L-29.5 -23.9 L-23.9 -29.5 L-26.5 -37.6 L-19.4 -41.7 L-13.6 -35.5 L-5.9 -37.5 L-4.1 -45.8 L4.1 -45.8 L5.9 -37.5 L13.6 -35.5 L19.4 -41.7 L26.5 -37.6 L23.9 -29.5 L29.5 -23.9 L37.6 -26.5 L41.7 -19.4 L35.5 -13.6ZM18.0 0.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM6.0 20.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-18.0 20.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-30.0 0.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-18.0 -20.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM6.0 -20.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-9.0 0.0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
+</svg>
+
+<main class="wrap">
+  <header class="head">
+    <div class="avatar" id="avatar"></div>
+    <h1 id="nombre"></h1>
+    <div class="rule"></div>
+    <p class="role" id="cargo"></p>
+    <p class="desc" id="desc"></p>
+  </header>
+  <nav class="actions" id="actions"></nav>
+  <div class="foot">Tarjeta digital NFC</div>
+</main>
+
+<script>
+/* ============ DATOS DEL PERFIL (lo único que cambia por cliente) ============ */
+const PERFIL = {
+  nombres: "Omar",
+  apellidos: "Díaz",
+  empresa: "Empresa",               // nombre del taller (aparece en el contacto guardado)
+  cargo: "Mecánico",
+  descripcion: "Mecánica automotriz de confianza: diagnóstico, frenos y mantenimiento con precios claros.",
+  foto: "",                         // ej.: "foto.jpg" (cuadrada). Vacío = muestra iniciales
+  whatsapp: "50200000000",          // código de país + número, sin + ni espacios
+  etiquetaWhatsapp: "WhatsApp",
+  mensajeWhatsapp: "Hola Omar, vi tu tarjeta y necesito una cita o cotización para mi vehículo.",
+  telefono: "+50200000000",
+  correo: "contacto@empresa.com",
+  direccion: "",                    // dirección del taller (opcional, se guarda en el contacto)
+  mapa: "",                         // enlace de Google Maps → botón "Cómo llegar"
+  web: "https://empresa.com.gt",
+  etiquetaWeb: "Sitio web / Redes",
+  instagram: "",                    // ej.: "https://instagram.com/usuario"
+  facebook: "",                     // ej.: "https://facebook.com/taller"
+  resenas: "",                      // enlace a las reseñas de Google
+  vcf: "contacto.vcf"               // archivo de contacto (misma carpeta)
+};
+/* ============================================================================ */
+
+const I = {
+  save:'<path d="M12 5v10m0 0-4-4m4 4 4-4M5 19h14"/>',
+  wa:'<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.2-1.2-1.8-1-.8.6c-.8-.4-1.4-1-1.8-1.8l.6-.8-1-1.8L9 9.5z"/>',
+  tel:'<rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/>',
+  pin:'<path d="M12 21s6-5.6 6-10a6 6 0 1 0-12 0c0 4.4 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+  mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
+  web:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>',
+  star:'<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.2l-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/>',
+  ig:'<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/>',
+  fb:'<path d="M14 8h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3h2.5v6h3v-6H16l.5-3h-3V8.5c0-.3.2-.5.5-.5z"/>'
+};
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+
+const $ = id => document.getElementById(id);
+const p = PERFIL;
+const nombreCompleto = (p.nombres + " " + p.apellidos).trim();
+document.title = nombreCompleto + " · Tarjeta digital";
+$("nombre").textContent = nombreCompleto;
+$("cargo").textContent = p.cargo;
+$("desc").textContent = p.descripcion;
+
+const av = $("avatar");
+if (p.foto) { const img = new Image(); img.src = p.foto; img.alt = nombreCompleto; av.appendChild(img); }
+else { const d = document.createElement("div");
+  d.textContent = ((p.nombres[0] || "") + (p.apellidos[0] || "")).toUpperCase(); av.appendChild(d); }
+
+const botones = [
+  p.vcf && { t:"Guardar contacto", i:I.save, href:p.vcf, primary:true, id:"guardar" },
+  p.whatsapp && { t:p.etiquetaWhatsapp, i:I.wa, href:"https://wa.me/" + p.whatsapp + "?text=" + encodeURIComponent(p.mensajeWhatsapp || ""), ext:true },
+  p.telefono && { t:"Llamar", i:I.tel, href:"tel:" + p.telefono },
+  p.mapa && { t:"Cómo llegar", i:I.pin, href:p.mapa, ext:true },
+  p.correo && { t:"Correo electrónico", i:I.mail, href:"mailto:" + p.correo },
+  p.web && { t:p.etiquetaWeb, i:I.web, href:p.web, ext:true },
+  p.resenas && { t:"Reseñas de clientes", i:I.star, href:p.resenas, ext:true },
+  p.instagram && { t:"Instagram", i:I.ig, href:p.instagram, ext:true },
+  p.facebook && { t:"Facebook", i:I.fb, href:p.facebook, ext:true }
+].filter(Boolean);
+
+$("actions").innerHTML = botones.map(b =>
+  '<a class="btn' + (b.primary ? ' primary' : '') + '"' + (b.id ? ' id="' + b.id + '"' : '') +
+  ' href="' + b.href + '"' + (b.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+  '<svg viewBox="0 0 24 24">' + b.i + '</svg><span>' + b.t + '</span>' + (b.primary ? '' : CHEV) + '</a>'
+).join("");
+
+/* ===== GUARDAR CONTACTO =====
+   iPhone: el enlace abre contacto.vcf y Safari muestra "Añadir contacto".
+   Android y computadora: se arma la tarjeta con los mismos datos de PERFIL y se descarga. */
+function crearVcard() {
+  const e = s => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\;");
+  const L = ["BEGIN:VCARD", "VERSION:3.0",
+    "N:" + e(p.apellidos) + ";" + e(p.nombres) + ";;;",
+    "FN:" + e(nombreCompleto)];
+  if (p.empresa) L.push("ORG:" + e(p.empresa));
+  if (p.cargo) L.push("TITLE:" + e(p.cargo));
+  if (p.telefono) L.push("TEL;TYPE=CELL,VOICE:" + p.telefono);
+  if (p.whatsapp && ("+" + p.whatsapp) !== p.telefono) L.push("TEL;TYPE=WORK:+" + p.whatsapp);
+  if (p.correo) L.push("EMAIL;TYPE=INTERNET:" + p.correo);
+  if (p.web) L.push("URL:" + p.web);
+  if (p.direccion) L.push("ADR;TYPE=WORK:;;" + e(p.direccion) + ";;;;");
+  if (p.descripcion) L.push("NOTE:" + e(p.descripcion));
+  L.push("END:VCARD");
+  return L.join("\r\n") + "\r\n";
+}
+const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const bg = $("guardar");
+if (bg && !esIOS) {
+  bg.addEventListener("click", ev => {
+    try {
+      ev.preventDefault();
+      const url = URL.createObjectURL(new Blob([crearVcard()], { type: "text/vcard;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = nombreCompleto.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".vcf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (_) { location.href = p.vcf; }
+  });
+}
+</script>
+</body>
+</html>
