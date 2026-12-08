@@ -2,10 +2,9 @@ BEGIN:VCARD
 VERSION:3.0
 N:Díaz;Omar;;;
 FN:Omar Díaz
-ORG:Empresa
-TITLE:Mecánico
-TEL;TYPE=CELL,VOICE:+50200000000
-EMAIL;TYPE=INTERNET:contacto@empresa.com
-URL:https://empresa.com.gt
-NOTE:Mecánica automotriz de confianza: diagnóstico\, frenos y mantenimiento con precios claros.
+ORG:D-Car
+TITLE:Técnico automotriz
+TEL;TYPE=CELL,VOICE:+50230007986
+EMAIL;TYPE=INTERNET:handdamomar@gmail.com
+NOTE:Pasión por tu automóvil. Mecánica general y multimarcas\, con previa cita.
 END:VCARD
