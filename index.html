@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1636">
+<meta name="theme-color" content="#151517">
 <meta name="robots" content="noindex"><!-- quitar esta línea cuando el cliente quiera aparecer en Google -->
 <title>D-Car · Omar Díaz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b1636; --bg2:#0f1d45; --panel:#111f44; --panel-hover:#182a5a; --line:#223574;
-    --text:#ffffff; --muted:#b8c0d6; --silver:#cfd5e2; --red:#e8080f; --orange:#f58a12;
+    --bg:#151517; --bg2:#1c1c1f; --panel:#1d1d21; --panel-hover:#27272c; --line:#2d2d33;
+    --text:#ffffff; --muted:#b4b4bb; --silver:#d2d2d8; --red:#e30613; --orange:#f58a12;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -23,7 +23,7 @@
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     display:flex; justify-content:center; overflow-x:hidden;
   }
-  .bgfx{position:fixed; inset:0; z-index:-1; background:radial-gradient(120% 70% at 50% 0%,#14265a 0%,var(--bg) 60%,#081028 100%)}
+  .bgfx{position:fixed; inset:0; z-index:-1; background:radial-gradient(120% 70% at 50% 0%,#232326 0%,var(--bg) 55%,#0e0e10 100%)}
   .deco{position:fixed; right:0; bottom:0; width:min(48vw,210px); height:auto; pointer-events:none; z-index:-1}
   .gear{position:fixed; left:-90px; top:340px; width:260px; height:260px; pointer-events:none; opacity:.07; z-index:-1}
   .wrap{position:relative; width:100%; max-width:430px; padding:44px 22px 40px}
@@ -53,9 +53,9 @@
   .btn span{flex:1}
   .btn .chev{width:16px; height:16px; opacity:.5; stroke:currentColor; transition:transform .2s}
   .btn[aria-expanded="true"] .chev{transform:rotate(90deg)}
-  .btn.primary{background:#f4f7fb; color:#0b1636; border-color:transparent; font-weight:700}
-  .btn.primary svg{stroke:#0b1636}
-  .panel{display:none; margin-top:-4px; padding:6px 18px 16px; border:1px solid var(--line); border-radius:16px; background:#0f1b3d}
+  .btn.primary{background:#ffffff; color:#151517; border-color:transparent; font-weight:700}
+  .btn.primary svg{stroke:#151517}
+  .panel{display:none; margin-top:-4px; padding:6px 18px 16px; border:1px solid var(--line); border-radius:16px; background:#18181b}
   .panel.open{display:block}
   .panel h2{margin:14px 0 6px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--silver); font-weight:700}
   .panel ul{list-style:none; margin:0; padding:0}
@@ -67,7 +67,7 @@
   .panel .tag{display:flex; gap:10px; align-items:flex-start}
   .panel .tag:before{content:""; flex:none; width:7px; height:7px; margin-top:7px; background:var(--red); transform:skewX(-20deg)}
   .panel p{margin:12px 0 0; color:var(--muted); font-size:13.5px; line-height:1.55}
-  .foot{margin-top:34px; text-align:center; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#7482a6}
+  .foot{margin-top:34px; text-align:center; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#85858c}
   @media (hover:hover){.btn:hover{background:var(--panel-hover)}.btn.primary:hover{background:#fff}}
 </style>
 </head>
@@ -76,11 +76,10 @@
 <div class="bgfx" aria-hidden="true"></div>
 <svg class="gear" viewBox="-110 -110 220 220" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M85.6 -8.1 L99.9 -5.3 L99.9 5.3 L85.6 8.1 L83.9 18.8 L96.6 25.8 L93.3 35.9 L78.9 34.2 L74.0 43.8 L83.9 54.4 L77.6 63.0 L64.5 56.9 L56.9 64.5 L63.0 77.6 L54.4 83.9 L43.8 74.0 L34.2 78.9 L35.9 93.3 L25.8 96.6 L18.8 83.9 L8.1 85.6 L5.3 99.9 L-5.3 99.9 L-8.1 85.6 L-18.8 83.9 L-25.8 96.6 L-35.9 93.3 L-34.2 78.9 L-43.8 74.0 L-54.4 83.9 L-63.0 77.6 L-56.9 64.5 L-64.5 56.9 L-77.6 63.0 L-83.9 54.4 L-74.0 43.8 L-78.9 34.2 L-93.3 35.9 L-96.6 25.8 L-83.9 18.8 L-85.6 8.1 L-99.9 5.3 L-99.9 -5.3 L-85.6 -8.1 L-83.9 -18.8 L-96.6 -25.8 L-93.3 -35.9 L-78.9 -34.2 L-74.0 -43.8 L-83.9 -54.4 L-77.6 -63.0 L-64.5 -56.9 L-56.9 -64.5 L-63.0 -77.6 L-54.4 -83.9 L-43.8 -74.0 L-34.2 -78.9 L-35.9 -93.3 L-25.8 -96.6 L-18.8 -83.9 L-8.1 -85.6 L-5.3 -99.9 L5.3 -99.9 L8.1 -85.6 L18.8 -83.9 L25.8 -96.6 L35.9 -93.3 L34.2 -78.9 L43.8 -74.0 L54.4 -83.9 L63.0 -77.6 L56.9 -64.5 L64.5 -56.9 L77.6 -63.0 L83.9 -54.4 L74.0 -43.8 L78.9 -34.2 L93.3 -35.9 L96.6 -25.8 L83.9 -18.8ZM41.0 0.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM24.6 39.6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-15.0 56.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-54.6 39.6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-71.0 0.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-54.6 -39.6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-15.0 -56.0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM24.6 -39.6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM-20.0 0.0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z"/></svg>
 <svg class="deco" viewBox="0 0 300 220" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-  <polygon points="300,60 300,110 150,220 60,220" fill="#e8080f"/>
-  <polygon points="300,118 300,134 118,220 96,220" fill="#c9cfdb"/>
-  <polygon points="300,142 300,220 200,220" fill="#a30609"/>
-  <polygon points="300,0 300,40 215,98 175,98" fill="#e8080f" opacity=".0"/>
-</svg>
+  <polygon points="300,60 300,110 150,220 60,220" fill="#e30613"/>
+  <polygon points="300,118 300,134 118,220 96,220" fill="#c4c4c9"/>
+  <polygon points="300,142 300,220 200,220" fill="#9c0610"/>
+  </svg>
 
 <main class="wrap">
   <header class="head">
